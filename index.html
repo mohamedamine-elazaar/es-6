@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Explorer</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script defer type="module" src="app.js"></script>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-white min-h-screen p-6">
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center gap-4 justify-between mb-6">
+    <div>
+      <h1 class="text-3xl font-extrabold">Movie Explorer</h1>
+      <p class="text-sm text-gray-500 mt-1">Browse, search and favourite films (sample dataset).</p>
+    </div>
+    <div class="flex gap-2 items-center">
+      <input id="searchInput" placeholder="Search..." class="px-3 py-2 rounded-lg border w-56">
+      <select id="genreFilter" class="px-3 py-2 rounded-lg border"></select>
+      <select id="sortBy" class="px-3 py-2 rounded-lg border">
+        <option value="popular">Top Rated</option>
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+      </select>
+      <button id="reloadBtn" class="px-3 py-2 rounded-lg border">Reload</button>
+    </div>
+  </header>
+
+  <!-- Movie Grid -->
+  <main id="movieGrid" class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></main>
+
+  <!-- Pagination -->
+  <nav class="mt-8 max-w-6xl mx-auto flex items-center justify-between">
+    <div id="resultsCount" class="text-sm text-gray-600"></div>
+    <div class="flex items-center gap-2">
+      <button id="prevPage" class="px-3 py-1 rounded border">Prev</button>
+      <div id="pageInfo" class="px-3 py-1"></div>
+      <button id="nextPage" class="px-3 py-1 rounded border">Next</button>
+    </div>
+  </nav>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 hidden bg-black/40 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-xl overflow-hidden">
+      <div class="flex gap-4 p-6">
+        <img id="modalPoster" class="w-40 h-60 object-cover rounded-lg">
+        <div>
+          <h2 id="modalTitle" class="text-2xl font-bold"></h2>
+          <p id="modalMeta" class="mt-2 text-sm text-gray-600"></p>
+          <p id="modalSummary" class="mt-4 text-gray-700"></p>
+          <div class="mt-6 flex gap-2">
+            <button id="favBtn" class="px-4 py-2 rounded-lg border">Favourite</button>
+            <button id="closeModal" class="px-4 py-2 rounded-lg border">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto text-center text-xs text-gray-400 mt-12">
+    &copy; 2024 Movie Explorer. Data from a sample dataset.
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>
